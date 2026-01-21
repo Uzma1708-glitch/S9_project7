@@ -1,29 +1,48 @@
-import { Link , useLocation } from "react-router-dom"
-import{useState} from "react"
-import "../components/styles.css"
+import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import "../components/styles.css";
 
 function Master() {
-     const [message, setMessage] = useState("");
-    return (
-        <>
-            <div className="head">
-                <Link to="/" state={{course: message}}>Main</Link>
-                <Link to="/home" state={{course:message}}>Home</Link>
-                <Link to="/about" state={{course:message}}>About</Link>
-                <Link to="/contact" state={{course:message}}>Contact</Link>
-                <br></br>
-                <h1>This is the main page u know!!!!</h1>
-            </div>
-           <input
-                type="text"
-                placeholder="Enter Message"
-                style={{width:400,height:100,padding:10,color:"blue",backgroundColor:"yellow",fontSize:20}}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-            />
-             <p>{location.state?.course}</p>
-        </>
-    )
+  const [city, setCity] = useState("");
+
+  // Load saved city on refresh
+  useEffect(() => {
+    const savedCity = localStorage.getItem("city");
+    if (savedCity) {
+      setCity(savedCity);
+    }
+  }, []);
+
+  const handleChange = (e) => {
+    setCity(e.target.value);
+    localStorage.setItem("city", e.target.value);
+  };
+
+  return (
+    <>
+      <div className="head">
+        <Link to="/">Main</Link>
+        <Link to="/temperature">Weather Page</Link>
+      </div>
+
+      <div className="page">
+        <h3>Welcome to API access via Axios!!!!</h3>
+
+        <input
+          type="text"
+          placeholder="Enter city name (eg: Guntur, Delhi)"
+          value={city}
+          onChange={handleChange}
+          style={{
+            width: "300px",
+            padding: "10px",
+            fontSize: "18px",
+            marginTop: "20px"
+          }}
+        />
+      </div>
+    </>
+  );
 }
 
-export default Master
+export default Master;
